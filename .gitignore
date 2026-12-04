@@ -42,3 +42,6 @@ next-env.d.ts
 
 # Blender auto-backups
 *.blend1
+
+# netlify
+.netlify
