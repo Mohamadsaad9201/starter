@@ -158,7 +158,7 @@ Both load in `src/app/layout.tsx` and expose their variables on `<body>`.
 
 [[component-conventions]] · [[animation-system]] · [[new-page]]
 
-## Heritage palette (2026-12-04)
+## Heritage palette (2026-12-04) — superseded by the cinematic pass below
 
 | Role | Token | Value |
 |---|---|---|
@@ -171,3 +171,10 @@ Both load in `src/app/layout.tsx` and expose their variables on `<body>`.
 Buttons are square-cut (`rounded-btn` = 2px), uppercase, `tracking-[0.16em]`.
 A static paper grain sits over the page (`body::after`, `--grain`). Scene tints:
 hero = emerald→gold→cream, CTA star = burgundy→gold, aurora/particles = emerald + gold.
+
+## Cinematic palette (current)
+
+Charcoal `#101111` ground, soft cream `#E6E2DA` ink, antique gold `#A6824A`
+accent (`#C8A66E` lit), bronze `#3A2E1F` (`--gl-bronze`) for deep panels. No
+emerald/burgundy pairing — it reads as Christmas. Sign-off panel:
+`bg-sign-off-panel` (graphite lit from the top-right).

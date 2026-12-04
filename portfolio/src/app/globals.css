@@ -17,17 +17,13 @@
   --gl-accent-soft: #c8a66e; /* lit antique gold */ /* lighter gold for gradients / hover */
   --gl-accent-ink: #101111; /* text on the accent */
 
-  /* Heritage secondaries — the "old money" pair. Emerald for grounds and
-     panels, burgundy rationed to one moment per page (the final CTA). */
-  --gl-emerald: #154230;
-  --gl-emerald-deep: #0b1f17;
-  --gl-burgundy: #5d1e21;
-  --gl-burgundy-deep: #2a0e10;
+  /* Bronze — the shadow side of the antique gold, for deep panels. */
+  --gl-bronze: #3a2e1f;
 
   /* Paper grain — a static SVG noise tile over everything (no motion). */
   --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.9  0 0 0 0 0.88  0 0 0 0 0.85  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-  --emerald-panel: radial-gradient(120% 120% at 15% 0%, #1d5a41 0%, #154230 38%, #0b1f17 100%);
-  --burgundy-panel: radial-gradient(120% 120% at 85% 0%, #7a2a2e 0%, #5d1e21 40%, #2a0e10 100%);
+  /* Sign-off panel — a dim gallery wall lit from the top-right corner. */
+  --sign-off-panel: radial-gradient(110% 130% at 88% -10%, rgba(166, 130, 74, 0.38) 0%, rgba(58, 46, 31, 0.55) 34%, #141414 72%, #101111 100%);
 
   --background: var(--gl-bg);
   --foreground: var(--gl-ink);
@@ -65,7 +61,7 @@
   --stage-backdrop: #101111; /* hero-frame backdrop (was white in the template) */
 
   /* Sphere (slot-4) card face — warm brass mesh gradient */
-  --card-violet: radial-gradient(95% 80% at 50% 28%, #e6e2da 0%, #a6824a 30%, #154230 66%, #0b1a14 100%);
+  --card-violet: radial-gradient(95% 80% at 50% 28%, #e6e2da 0%, #a6824a 30%, #3a2e1f 62%, #121212 100%);
   /* Intro-loader chrome-star halo — the gold core of the card face. */
   --loader-glow: rgba(166, 130, 74, 0.5);
   /* Portfolio-card legibility gradient (bottom scrim under the title). */
@@ -96,10 +92,7 @@
   --color-foreground: var(--foreground);
 
   --color-accent: var(--gl-accent);
-  --color-emerald: var(--gl-emerald);
-  --color-emerald-deep: var(--gl-emerald-deep);
-  --color-burgundy: var(--gl-burgundy);
-  --color-burgundy-deep: var(--gl-burgundy-deep);
+  --color-bronze: var(--gl-bronze);
   --color-accent-soft: var(--gl-accent-soft);
   --color-accent-ink: var(--gl-accent-ink);
   --color-muted: var(--gl-ink-muted);
@@ -148,8 +141,7 @@
 
   /* Backgrounds */
   --background-image-card-violet: var(--card-violet);
-  --background-image-emerald-panel: var(--emerald-panel);
-  --background-image-burgundy-panel: var(--burgundy-panel);
+  --background-image-sign-off-panel: var(--sign-off-panel);
   --background-image-grain: var(--grain);
   --background-image-pf-scrim: var(--pf-scrim);
   --background-image-hero-vignette: var(--hero-vignette);

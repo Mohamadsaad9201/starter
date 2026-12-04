@@ -8,6 +8,16 @@ updated: 2026-10-05
 Chronological log of notable changes to the project. Newest first.
 This is a human-curated log — not a mirror of `git log`.
 
+## 2026-12-04 (Cinematic pass — no red/green)
+
+- Emerald + burgundy read as festive, so they're retired. The site is now
+  charcoal, warm graphite, smoked bronze, antique gold and soft cream: hero and
+  CTA-star shaders run charcoal → graphite → bronze → gold → cream; the footer
+  sign-off is a lit graphite panel (`bg-sign-off-panel`); `--gl-bronze` added,
+  emerald/burgundy tokens removed.
+- Holiday creative no longer leads: Skyborne opens /work, NAR leads with the
+  Pluto Pucks launch, holiday pieces sit at the end of its gallery, grid images swapped.
+
 ## 2026-12-04 (Heritage palette + campaign & packaging projects)
 
 - **Heritage ("old money") theme** — Mohamad's palette: charcoal `#101111` ground,

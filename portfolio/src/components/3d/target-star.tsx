@@ -168,9 +168,9 @@ const BG_FRAG = /* glsl */ `
     uv.x += 0.16 * snoise(st * 1.1 + vec2(0.0, t));
     uv.y += 0.16 * snoise(st * 1.1 + vec2(7.3, -t * 0.9));
 
-    vec3 night    = vec3(0.030, 0.012, 0.013); // charcoal-burgundy
-    vec3 indigo   = vec3(0.190, 0.060, 0.066); // deep burgundy
-    vec3 violet   = vec3(0.365, 0.118, 0.129); // burgundy #5D1E21
+    vec3 night    = vec3(0.018, 0.018, 0.017); // charcoal night
+    vec3 indigo   = vec3(0.060, 0.054, 0.047); // warm graphite
+    vec3 violet   = vec3(0.190, 0.150, 0.100); // smoked bronze
     vec3 electric = vec3(0.651, 0.510, 0.290); // antique gold
     vec3 glow     = vec3(0.902, 0.886, 0.855); // soft cream
 

@@ -28,7 +28,7 @@ const fragmentShader = /* glsl */ `
   precision mediump float;
   varying vec2 vUv;
   uniform float u_time;
-  const vec3 iAuroraDeep = vec3(0.06, 0.20, 0.14);   // deep emerald
+  const vec3 iAuroraDeep = vec3(0.16, 0.12, 0.07);   // smoked bronze
   const vec3 iAuroraBright = vec3(0.65, 0.51, 0.29); // antique-gold curtain
   vec3 warp3d(vec3 pos, float t) {
       float curv = .8, a = 1.9, b = 0.7; pos *= 2.;

@@ -2,13 +2,12 @@
   "template": "ai-studio",
   "target": "next",
   "style": {
-    "palette": "custom heritage (based on obsidian-luxe)",
+    "palette": "custom cinematic (based on obsidian-luxe)",
     "colors": {
       "ground": "#101111",
       "ink": "#E6E2DA",
       "accent": "#A6824A",
-      "emerald": "#154230",
-      "burgundy": "#5D1E21"
+      "bronze": "#3A2E1F"
     },
     "notes": "Tokens in src/app/globals.css; scene tints in src/components/3d/*."
   },
