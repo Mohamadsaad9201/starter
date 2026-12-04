@@ -94,7 +94,7 @@ export const ContactForm = () => {
         <button
           type="submit"
           disabled={status === "sending"}
-          className="inline-flex items-center gap-3 rounded-btn bg-accent px-8 py-4 text-[16px] font-medium leading-none text-accent-ink disabled:opacity-60"
+          className="inline-flex items-center gap-3 rounded-btn bg-accent px-8 py-4 text-[14px] font-semibold uppercase leading-none tracking-[0.16em] text-accent-ink disabled:opacity-60"
         >
           {status === "sending" ? "Sending…" : "Send inquiry"} <span aria-hidden="true">↗</span>
         </button>

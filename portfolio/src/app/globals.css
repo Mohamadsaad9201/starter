@@ -10,57 +10,69 @@
    ────────────────────────────────────────────────────────────────────────── */
 :root {
   /* Palette roles (obsidian-luxe) */
-  --gl-bg: #0a0a0c; /* background */
-  --gl-ink: #f4f1ea; /* primary */
-  --gl-ink-muted: #a8a49b; /* secondary */
-  --gl-accent: #c9a227; /* accent — rationed: one gold touch per screen */
-  --gl-accent-soft: #e2c975; /* lighter gold for gradients / hover */
-  --gl-accent-ink: #0a0a0c; /* text on the accent */
+  --gl-bg: #101111; /* charcoal black */ /* background */
+  --gl-ink: #e6e2da; /* soft cream */ /* primary */
+  --gl-ink-muted: #a39e93; /* secondary */
+  --gl-accent: #a6824a; /* antique gold */ /* accent — rationed: one gold touch per screen */
+  --gl-accent-soft: #c8a66e; /* lit antique gold */ /* lighter gold for gradients / hover */
+  --gl-accent-ink: #101111; /* text on the accent */
+
+  /* Heritage secondaries — the "old money" pair. Emerald for grounds and
+     panels, burgundy rationed to one moment per page (the final CTA). */
+  --gl-emerald: #154230;
+  --gl-emerald-deep: #0b1f17;
+  --gl-burgundy: #5d1e21;
+  --gl-burgundy-deep: #2a0e10;
+
+  /* Paper grain — a static SVG noise tile over everything (no motion). */
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.9  0 0 0 0 0.88  0 0 0 0 0.85  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  --emerald-panel: radial-gradient(120% 120% at 15% 0%, #1d5a41 0%, #154230 38%, #0b1f17 100%);
+  --burgundy-panel: radial-gradient(120% 120% at 85% 0%, #7a2a2e 0%, #5d1e21 40%, #2a0e10 100%);
 
   --background: var(--gl-bg);
   --foreground: var(--gl-ink);
 
   /* Surfaces */
-  --ink: #0b0a09; /* target block / deep panels */
-  --surface: #141311; /* raised cards on the obsidian ground */
-  --surface-raised: #1c1a17; /* card above a card (inputs, chips) */
-  --pf-card: #14110e; /* portfolio card surface */
+  --ink: #0c0d0d; /* target block / deep panels */
+  --surface: #161717; /* raised cards on the obsidian ground */
+  --surface-raised: #1e1f1e; /* card above a card (inputs, chips) */
+  --pf-card: #141515; /* portfolio card surface */
   --cc-search: #161310; /* carousel card search bar */
-  --paper: #f4f1ea; /* off-white card/UI text */
-  --paper-alt: #f3f1ec; /* portfolio section ink */
-  --nav-ink: #f4f1ea; /* nav links (on the dark glass bar) */
-  --cc-dark-ink: #f4f1ea;
-  --cc-light-ink: #f4f1ea;
+  --paper: #e6e2da; /* off-white card/UI text */
+  --paper-alt: #e6e2da; /* portfolio section ink */
+  --nav-ink: #e6e2da; /* nav links (on the dark glass bar) */
+  --cc-dark-ink: #e6e2da;
+  --cc-light-ink: #e6e2da;
   --cc-light-muted: #a8a49b;
-  --line: rgba(244, 241, 234, 0.14); /* hairlines on the dark ground */
-  --line-strong: rgba(244, 241, 234, 0.28);
-  --scrim: rgba(10, 10, 12, 0.78); /* legibility scrim under copy on imagery */
+  --line: rgba(230, 226, 218, 0.14); /* hairlines on the dark ground */
+  --line-strong: rgba(230, 226, 218, 0.28);
+  --scrim: rgba(16, 17, 17, 0.78); /* legibility scrim under copy on imagery */
 
   /* Header — dark segmented glass bar with ONE gold CTA. */
-  --nav-surface: rgba(244, 241, 234, 0.12); /* base / 1px gap colour */
+  --nav-surface: rgba(230, 226, 218, 0.12); /* base / 1px gap colour */
   --nav-item: rgba(16, 15, 13, 0.82); /* link tiles */
   --nav-logo: rgba(26, 24, 21, 0.9); /* logo tile */
   --nav-cta: var(--gl-accent);
   --nav-cta-ink: var(--gl-accent-ink);
-  --nav-border: rgba(244, 241, 234, 0.18);
+  --nav-border: rgba(230, 226, 218, 0.18);
   --nav-shadow: rgba(0, 0, 0, 0.35);
   --glass-dark: rgba(20, 18, 15, 0.55);
-  --glass-border: rgba(244, 241, 234, 0.16);
-  --glass-border-soft: rgba(244, 241, 234, 0.14);
-  --hairline: rgba(244, 241, 234, 0.28);
-  --watermark: rgba(244, 241, 234, 0.85);
-  --marquee-ink: rgba(244, 241, 234, 0.16); /* services strip behind the carousel */
-  --stage-backdrop: #0a0a0c; /* hero-frame backdrop (was white in the template) */
+  --glass-border: rgba(230, 226, 218, 0.16);
+  --glass-border-soft: rgba(230, 226, 218, 0.14);
+  --hairline: rgba(230, 226, 218, 0.28);
+  --watermark: rgba(230, 226, 218, 0.85);
+  --marquee-ink: rgba(230, 226, 218, 0.16); /* services strip behind the carousel */
+  --stage-backdrop: #101111; /* hero-frame backdrop (was white in the template) */
 
   /* Sphere (slot-4) card face — warm brass mesh gradient */
-  --card-violet: radial-gradient(95% 80% at 50% 28%, #f6ebc8 0%, #d9b45a 34%, #8a6a1f 64%, #1d160a 100%);
+  --card-violet: radial-gradient(95% 80% at 50% 28%, #e6e2da 0%, #a6824a 30%, #154230 66%, #0b1a14 100%);
   /* Intro-loader chrome-star halo — the gold core of the card face. */
-  --loader-glow: rgba(201, 162, 39, 0.5);
+  --loader-glow: rgba(166, 130, 74, 0.5);
   /* Portfolio-card legibility gradient (bottom scrim under the title). */
-  --pf-scrim: linear-gradient(180deg, rgba(10, 10, 12, 0.55) 0%, rgba(10, 10, 12, 0) 22%, rgba(10, 10, 12, 0) 48%, rgba(10, 10, 12, 0.88) 100%);
+  --pf-scrim: linear-gradient(180deg, rgba(16, 17, 17, 0.55) 0%, rgba(16, 17, 17, 0) 22%, rgba(16, 17, 17, 0) 48%, rgba(16, 17, 17, 0.88) 100%);
   /* Hero portrait grounding — a soft floor shadow + top vignette. */
   --hero-vignette: radial-gradient(120% 90% at 50% 100%, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.55) 100%);
-  --hero-floor: linear-gradient(180deg, rgba(10, 10, 12, 0) 55%, rgba(10, 10, 12, 0.92) 100%);
+  --hero-floor: linear-gradient(180deg, rgba(16, 17, 17, 0) 55%, rgba(16, 17, 17, 0.92) 100%);
 
   /* Showreel responsive geometry — DESKTOP defaults (SSR / no-JS fallback).
      `useShowreelLayout` overrides these on `document.documentElement` for
@@ -84,6 +96,10 @@
   --color-foreground: var(--foreground);
 
   --color-accent: var(--gl-accent);
+  --color-emerald: var(--gl-emerald);
+  --color-emerald-deep: var(--gl-emerald-deep);
+  --color-burgundy: var(--gl-burgundy);
+  --color-burgundy-deep: var(--gl-burgundy-deep);
   --color-accent-soft: var(--gl-accent-soft);
   --color-accent-ink: var(--gl-accent-ink);
   --color-muted: var(--gl-ink-muted);
@@ -121,20 +137,35 @@
   --font-display: var(--font-playfair);
 
   /* Radii */
-  --radius-btn: 999px; /* pill buttons + header tiles */
-  --radius-tile: 10px; /* header tiles */
+  --radius-btn: 2px; /* tailored, square-cut buttons */
+  --radius-tile: 3px; /* header tiles */
   --radius-card: 3vmin;
   --radius-pf: 2.5vmin;
   --radius-slider: 1.6vmin;
   --radius-grid: 12px;
   --radius-target: 30px;
-  --radius-panel: 1.25rem; /* cards on the secondary pages */
+  --radius-panel: 4px; /* cards on the secondary pages — framed, not rounded */
 
   /* Backgrounds */
   --background-image-card-violet: var(--card-violet);
+  --background-image-emerald-panel: var(--emerald-panel);
+  --background-image-burgundy-panel: var(--burgundy-panel);
+  --background-image-grain: var(--grain);
   --background-image-pf-scrim: var(--pf-scrim);
   --background-image-hero-vignette: var(--hero-vignette);
   --background-image-hero-floor: var(--hero-floor);
+}
+
+body::after {
+  /* Fine paper grain over the whole site — static, pointer-transparent. */
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  background-image: var(--grain);
+  opacity: 0.07;
+  mix-blend-mode: overlay;
 }
 
 body {

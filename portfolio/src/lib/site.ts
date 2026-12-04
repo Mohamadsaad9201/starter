@@ -9,12 +9,12 @@ export const siteConfig = {
   name: "Moody Designs",
   tagline: "Design by Mohamad Saad",
   description:
-    "The portfolio of Mohamad “Moody” Saad — brand identities, websites and creative direction from an independent designer in Michigan and co-founder of Impackt Media.",
+    "The portfolio of Mohamad “Moody” Saad — campaigns, packaging and websites from an independent designer in Michigan and co-founder of Impackt Media.",
   url: publicEnv.NEXT_PUBLIC_SITE_URL ?? "https://moody-designs.netlify.app",
   author: "Mohamad Saad",
   role: "brand & web designer in Michigan",
   location: "Michigan, USA",
   /** Static share image (1200×630) in /public. */
   ogImage: "/og.png",
-  themeColor: "#0a0a0c",
+  themeColor: "#101111",
 } as const;

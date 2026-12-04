@@ -4,7 +4,7 @@
   "description": "The portfolio of Mohamad “Moody” Saad — brand identities, websites and creative direction.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0a0a0c",
-  "theme_color": "#0a0a0c",
+  "background_color": "#101111",
+  "theme_color": "#101111",
   "icons": [{ "src": "/icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }]
 }

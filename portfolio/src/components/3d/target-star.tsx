@@ -168,11 +168,11 @@ const BG_FRAG = /* glsl */ `
     uv.x += 0.16 * snoise(st * 1.1 + vec2(0.0, t));
     uv.y += 0.16 * snoise(st * 1.1 + vec2(7.3, -t * 0.9));
 
-    vec3 night    = vec3(0.022, 0.018, 0.014);
-    vec3 indigo   = vec3(0.16,  0.11,  0.04);
-    vec3 violet   = vec3(0.34,  0.24,  0.08);
-    vec3 electric = vec3(0.58,  0.44,  0.13);
-    vec3 glow     = vec3(0.86,  0.76,  0.54);
+    vec3 night    = vec3(0.030, 0.012, 0.013); // charcoal-burgundy
+    vec3 indigo   = vec3(0.190, 0.060, 0.066); // deep burgundy
+    vec3 violet   = vec3(0.365, 0.118, 0.129); // burgundy #5D1E21
+    vec3 electric = vec3(0.651, 0.510, 0.290); // antique gold
+    vec3 glow     = vec3(0.902, 0.886, 0.855); // soft cream
 
     vec3 acc = vec3(0.0); float wsum = 0.0;
     addBlob(acc, wsum, uv, vec2(0.5 + 0.05*sin(t*0.5), 1.18), 0.58, night);
@@ -190,7 +190,7 @@ const BG_FRAG = /* glsl */ `
     vec3 col = acc / max(wsum, 0.0001);
     vec2 hot = vec2(0.44 + 0.05*sin(t*1.1), 0.02 + 0.03*cos(t));
     float hotGlow = exp(-distance(uv, hot) * 4.5);
-    col += vec3(0.80, 0.68, 0.46) * hotGlow * 0.7;
+    col += vec3(0.78, 0.66, 0.45) * hotGlow * 0.7;
 
     float luma = dot(col, vec3(0.299, 0.587, 0.114));
     col = mix(vec3(luma), col, 1.1);

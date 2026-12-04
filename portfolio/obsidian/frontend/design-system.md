@@ -157,3 +157,17 @@ Both load in `src/app/layout.tsx` and expose their variables on `<body>`.
 ## Related
 
 [[component-conventions]] · [[animation-system]] · [[new-page]]
+
+## Heritage palette (2026-12-04)
+
+| Role | Token | Value |
+|---|---|---|
+| Ground | `--gl-bg` | `#101111` charcoal black |
+| Ink | `--gl-ink` | `#E6E2DA` soft cream |
+| Accent | `--gl-accent` / `--gl-accent-soft` | `#A6824A` antique gold / `#C8A66E` |
+| Secondary | `--gl-emerald` (`bg-emerald-panel`) | `#154230` |
+| Secondary | `--gl-burgundy` (`bg-burgundy-panel`) | `#5D1E21` — rationed to the sign-off |
+
+Buttons are square-cut (`rounded-btn` = 2px), uppercase, `tracking-[0.16em]`.
+A static paper grain sits over the page (`body::after`, `--grain`). Scene tints:
+hero = emerald→gold→cream, CTA star = burgundy→gold, aurora/particles = emerald + gold.

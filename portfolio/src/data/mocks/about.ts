@@ -8,9 +8,9 @@ export const aboutContent = {
     "My work spans brand identity, e-commerce and digital experiences: from the first mark to a complete identity, and websites designed for the people who use them.",
   ],
   disciplines: [
-    { name: "Brand identity", text: "From the first mark to a complete identity system." },
+    { name: "Campaigns", text: "Seasonal and launch campaigns carried across print, in-store screens, email and paid social." },
+    { name: "Packaging", text: "Retail packaging directions, from finish and lockup to the back-of-pack detail." },
     { name: "Web experiences", text: "Websites and landing pages designed for people — clear, fast and built to convert." },
     { name: "Creative direction", text: "Imagery and art direction that carries a brand across every surface." },
-    { name: "Design in motion", text: "Motion and interaction that make a brand feel alive on screen." },
   ],
 };

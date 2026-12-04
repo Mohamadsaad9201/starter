@@ -41,7 +41,7 @@ export const AboutView = () => {
             ))}
           </Reveal>
           <Reveal delay={250} className="mt-10 flex flex-wrap items-center gap-4">
-            <Link href="/contact" className="inline-flex items-center gap-3 rounded-btn bg-accent px-7 py-3.5 text-[15px] font-medium leading-none text-accent-ink">
+            <Link href="/contact" className="inline-flex items-center gap-3 rounded-btn bg-accent px-7 py-3.5 text-[13px] font-semibold uppercase leading-none tracking-[0.16em] text-accent-ink">
               Start a project <span aria-hidden="true">→</span>
             </Link>
             <Link href="/work" className="border-b border-line-strong pb-1 text-[15px] text-paper/80">

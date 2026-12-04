@@ -2,8 +2,15 @@
   "template": "ai-studio",
   "target": "next",
   "style": {
-    "palette": "obsidian-luxe-palette",
-    "notes": "Obsidian ground, ivory ink, gold accent. Tokens in src/app/globals.css; scene tints in src/components/3d/*."
+    "palette": "custom heritage (based on obsidian-luxe)",
+    "colors": {
+      "ground": "#101111",
+      "ink": "#E6E2DA",
+      "accent": "#A6824A",
+      "emerald": "#154230",
+      "burgundy": "#5D1E21"
+    },
+    "notes": "Tokens in src/app/globals.css; scene tints in src/components/3d/*."
   },
   "fonts": {
     "display": "Playfair Display SC (next/font/local, src/app/fonts)",
@@ -16,6 +23,13 @@
     "portfolio": "template, cards link to case studies",
     "cta": "template, chrome star (Draco self-hosted)"
   },
-  "pages": ["/", "/work", "/work/[slug]", "/about", "/contact", "/thanks"],
+  "pages": [
+    "/",
+    "/work",
+    "/work/[slug]",
+    "/about",
+    "/contact",
+    "/thanks"
+  ],
   "updated": "2026-12-04"
 }

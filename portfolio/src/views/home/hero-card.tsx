@@ -167,8 +167,8 @@ export const HeroCard = memo(({ p, content, images }: HeroCardProps) => {
                 href={a.href}
                 className={
                   i === 0
-                    ? "inline-flex items-center gap-3 rounded-btn bg-accent px-7 py-3.5 text-[15px] font-medium leading-none text-accent-ink max-sm:px-5 max-sm:py-3"
-                    : "inline-flex items-center gap-3 rounded-btn border border-line-strong bg-glass-dark px-7 py-3.5 text-[15px] leading-none text-paper backdrop-blur-md max-sm:px-5 max-sm:py-3"
+                    ? "inline-flex items-center gap-3 rounded-btn bg-accent px-7 py-3.5 text-[13px] font-semibold uppercase leading-none tracking-[0.16em] text-accent-ink max-sm:px-5 max-sm:py-3"
+                    : "inline-flex items-center gap-3 rounded-btn border border-line-strong bg-glass-dark px-7 py-3.5 text-[13px] uppercase leading-none tracking-[0.16em] text-paper backdrop-blur-md max-sm:px-5 max-sm:py-3"
                 }
               >
                 <Hover tag="span" from={{ transform: "translateX(0px)" }} to={{ transform: "translateX(3px)" }} className="inline-flex items-center gap-3">

@@ -2,7 +2,7 @@
  * Copy for the Moody Designs showreel home page. Fed to the view via props so
  * no string is hardcoded in a component. Project data lives in `data/projects`.
  */
-import { projects } from "@/data/projects";
+import { featuredProjects } from "@/data/projects";
 
 export interface NavLink {
   label: string;
@@ -22,11 +22,13 @@ export interface CatalistContent {
 }
 
 export interface PortfolioItem {
-  year: string;
+  year?: string;
   client: string;
   title: string;
   discipline: string;
-  video: string;
+  /** Looping clip; when absent the card shows `image`. */
+  video?: string;
+  image: string;
   href: string;
   index: string;
 }
@@ -73,7 +75,7 @@ export interface ShowreelContent {
 export const siteNav: NavLink[] = [
   { label: "Work", href: "/work" },
   { label: "Websites", href: "/work?discipline=Websites" },
-  { label: "Creative", href: "/work?discipline=Creative" },
+  { label: "Campaigns", href: "/work?discipline=Campaigns" },
   { label: "About", href: "/about" },
 ];
 
@@ -84,12 +86,12 @@ export const homeContent: ShowreelContent = {
   logo: "/assets/showreel/star.svg",
   nav: siteNav,
   headerCta,
-  marquee: ["Brand identity", "Web experiences", "Creative direction", "Design in motion"],
+  marquee: ["Campaigns", "Packaging", "Web experiences", "Art direction"],
   hero: {
     eyebrow: "The portfolio of Mohamad Saad",
     lines: ["Moody", "Designs."],
     templatesTitle: "Selected\nwork",
-    tagline: ["Brand identities.", "Digital experiences."],
+    tagline: ["Considered campaigns.", "Timeless digital experiences."],
     actions: [
       { label: "View the work", href: "/work" },
       { label: "Start a project", href: "/contact" },
@@ -98,12 +100,12 @@ export const homeContent: ShowreelContent = {
     aboutLink: { label: "About the designer", href: "/about" },
   },
   catalistDark: {
-    url: "Brand identity",
-    pillLabel: "Creative direction",
-    pillTitle: "Identity systems",
-    lead: "From the first mark to ",
-    leadStrong: "a complete identity.",
-    href: "/work?discipline=Creative",
+    url: "Campaigns",
+    pillLabel: "Art direction",
+    pillTitle: "Print · Screen · Social",
+    lead: "One idea, carried to ",
+    leadStrong: "every placement.",
+    href: "/work?discipline=Campaigns",
   },
   catalistLight: {
     url: "Web experiences",
@@ -126,12 +128,13 @@ export const homeContent: ShowreelContent = {
   },
   portfolio: {
     eyebrow: "Selected work",
-    items: projects.map((p, i) => ({
+    items: featuredProjects.map((p, i) => ({
       year: p.year,
       client: p.client,
       title: p.name,
       discipline: p.discipline,
       video: p.video,
+      image: p.images[0].src,
       href: `/work/${p.slug}`,
       index: String(i + 1).padStart(2, "0"),
     })),
@@ -139,7 +142,7 @@ export const homeContent: ShowreelContent = {
   cta: {
     heading: "Have a project",
     headingFaded: "in mind?",
-    sub: "Brand identities, websites and creative direction — tell me what you’re building.",
+    sub: "Campaigns, packaging and websites — tell me what you’re building.",
     button: "Start a project",
     href: "/contact",
     secondary: { label: "Browse all work", href: "/work" },

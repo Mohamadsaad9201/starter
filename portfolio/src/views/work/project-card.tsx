@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRef } from "react";
 
 import { Hover } from "@/components/animation/springs/hover";
-import type { Project } from "@/data/projects";
+import { projectMeta, type Project } from "@/data/projects";
 
 export interface ProjectCardProps {
   project: Project;
@@ -42,7 +42,7 @@ export const ProjectCard = ({ project, index, feature = false }: ProjectCardProp
         </Hover>
         <span aria-hidden="true" className="absolute inset-0 bg-pf-scrim" />
         <span className="absolute left-5 top-5 rounded-btn border border-glass-border bg-glass-dark px-3.5 py-1.5 text-[12px] text-paper backdrop-blur-md">
-          {project.discipline} <span className="text-accent">·</span> {project.year}
+          {projectMeta(project)}
         </span>
         <span className="absolute right-5 top-5 font-display text-[15px] text-paper/70">
           {String(index + 1).padStart(2, "0")}

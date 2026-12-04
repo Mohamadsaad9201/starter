@@ -124,8 +124,8 @@ const FRAGMENT_SHADER = /* glsl */ `
         float core = smoothstep(0.16 * tighten, 0.0, d);  // bright core
 
         // Static gradient: top — pink, bottom — purple, sides — toward white
-        vec3 pink   = vec3(0.95, 0.74, 0.30);   // pure saturated pink
-        vec3 purple = vec3(0.50, 0.34, 0.10);   // pure saturated purple
+        vec3 pink   = vec3(0.84, 0.70, 0.46);   // antique gold, lit
+        vec3 purple = vec3(0.12, 0.34, 0.25);   // emerald
         vec3 white  = vec3(1.00, 0.95, 0.84);   // coolish white for the edge
         float vt = clamp(vVert * 0.5 + 0.5, 0.0, 1.0);   // 0 bottom .. 1 top
         vec3 col = mix(purple, pink, vt);

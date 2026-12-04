@@ -8,6 +8,23 @@ updated: 2026-10-05
 Chronological log of notable changes to the project. Newest first.
 This is a human-curated log — not a mirror of `git log`.
 
+## 2026-12-04 (Heritage palette + campaign & packaging projects)
+
+- **Heritage ("old money") theme** — Mohamad's palette: charcoal `#101111` ground,
+  soft cream `#E6E2DA` ink, antique gold `#A6824A` accent, emerald `#154230` and
+  burgundy `#5D1E21` secondaries (`--gl-emerald*`, `--gl-burgundy*`,
+  `bg-emerald-panel`, `bg-burgundy-panel`). Hero shader re-tinted emerald→gold,
+  final CTA star scene burgundy, ambient/particles emerald + gold. Static paper
+  grain (`--grain`, `body::after`). Square-cut uppercase letter-spaced buttons
+  (`--radius-btn: 2px`), framed panels (`--radius-panel: 4px`), lozenge ornament
+  in `Kicker`, burgundy framed footer sign-off.
+- **New projects:** NAR (campaigns), Skyborne (paid-social films), Frederick
+  Benjamin (paid social), TruSmoke (packaging); HalalWorldDepot gains its Klaviyo
+  emails and Google/Meta ads. Disciplines are now Campaigns / Packaging / Websites.
+- `Project` gains optional `year`, `video`, `channels`, `featured`; `ProjectImage`
+  gains `video`. Home rail shows `featuredProjects` (stills when there's no clip);
+  case-study gallery is a masonry and plays clips inline. Grid images refreshed.
+
 ## 2026-12-04 (Moody Designs re-skin + multi-page portfolio)
 
 - **Re-skinned the AI Studio showreel as "Moody Designs"** — GetLayers *Obsidian

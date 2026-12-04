@@ -43,7 +43,7 @@ export const CtaBlock = memo(({ p, heading, headingFaded, sub, button, href, sec
     <div className="pointer-events-auto mt-[1.5vmin] flex flex-wrap items-center gap-[2vmin]">
       <Link
         href={href}
-        className="inline-flex items-center gap-[1.4vmin] rounded-btn bg-accent px-[4.6vmin] py-[2.2vmin] text-[max(15px,2.3vmin)] font-medium leading-none text-accent-ink"
+        className="inline-flex items-center gap-[1.4vmin] rounded-btn bg-accent px-[4.6vmin] py-[2.2vmin] text-[max(13px,1.9vmin)] font-semibold uppercase leading-none tracking-[0.16em] text-accent-ink"
       >
         {button}
         <span aria-hidden="true">→</span>

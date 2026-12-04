@@ -1,6 +1,7 @@
 "use client";
 
 import { animated, type SpringValue } from "@react-spring/web";
+import Image from "next/image";
 import Link from "next/link";
 import { memo, useEffect, useMemo, useRef, useState } from "react";
 import type { PortfolioItem } from "@/data/mocks/home";
@@ -31,6 +32,11 @@ const PfVideo = ({ src }: { src: string }) =>
     />
   ) : null;
 
+/** A still for projects without a clip (print, social, packaging). */
+const PfStill = ({ src }: { src: string }) => (
+  <Image src={src} alt="" fill sizes="(max-width: 640px) 84vw, 62vw" className="absolute inset-0 z-0 object-cover" aria-hidden="true" />
+);
+
 const PfCard = ({ item, total }: { item: PortfolioItem; total: number }) => (
   // `translateZ(0)` + `backface-visibility:hidden` keep each card (and its video)
   // on a stable GPU layer so the horizontal track-pan is a pure composite.
@@ -38,15 +44,19 @@ const PfCard = ({ item, total }: { item: PortfolioItem; total: number }) => (
     href={item.href}
     className="group relative flex h-full w-[62vw] shrink-0 flex-col justify-between overflow-hidden rounded-pf bg-pf-card p-[3.5vmin] text-paper [backface-visibility:hidden] [transform:translateZ(0)] max-sm:w-[84vw]"
   >
-    <PfVideo src={item.video} />
+    {item.video ? <PfVideo src={item.video} /> : <PfStill src={item.image} />}
     {/* Legibility scrim — the clips are bright UI screenshots. */}
     <span aria-hidden="true" className="absolute inset-0 z-[1] bg-pf-scrim" />
     {/* Tag line in a glass pill so it never collides with the clip's own nav. */}
     <span className="relative z-[2] flex items-center justify-between gap-[2vmin]">
       <span className="flex flex-wrap items-center gap-[1.2vmin] rounded-btn border border-glass-border bg-glass-dark px-[2vmin] py-[1vmin] text-[max(12px,1.6vmin)] backdrop-blur-md">
         <span>{item.discipline}</span>
-        <span aria-hidden="true" className="text-accent">·</span>
-        <span>{item.year}</span>
+        {item.year && (
+          <>
+            <span aria-hidden="true" className="text-accent">·</span>
+            <span>{item.year}</span>
+          </>
+        )}
       </span>
       <span className="font-display text-[max(13px,1.8vmin)] text-paper/70">
         {item.index} / {String(total).padStart(2, "0")}
