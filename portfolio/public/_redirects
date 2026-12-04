@@ -1,0 +1,10 @@
+# Old static pages from the previous build → their new homes.
+/project.html   id=:id   /work/:id   301
+/project.html            /work       301
+/archive.html            /work       301
+/archive                 /work       301
+/featured.html           /work       301
+/featured                /work       301
+/contact.html            /contact    301
+/robot-view.html         /           301
+/robot-view              /           301

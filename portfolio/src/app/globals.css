@@ -1,0 +1,222 @@
+@import "tailwindcss";
+
+/* ──────────────────────────────────────────────────────────────────────────
+   Design tokens — Moody Designs (re-skin of the GetLayers "AI Studio" showreel).
+   Committed palette: GetLayers `obsidian-luxe-palette` — obsidian ground,
+   ivory ink, warm stone secondary, ONE rationed gold accent. Display face is
+   the brand serif (Playfair Display SC), body is Manrope (GetLayers pairing).
+   Raw values live under :root; @theme inline binds them to Tailwind utilities.
+   Never hardcode a hex/rgba in className — add a token here first.
+   ────────────────────────────────────────────────────────────────────────── */
+:root {
+  /* Palette roles (obsidian-luxe) */
+  --gl-bg: #0a0a0c; /* background */
+  --gl-ink: #f4f1ea; /* primary */
+  --gl-ink-muted: #a8a49b; /* secondary */
+  --gl-accent: #c9a227; /* accent — rationed: one gold touch per screen */
+  --gl-accent-soft: #e2c975; /* lighter gold for gradients / hover */
+  --gl-accent-ink: #0a0a0c; /* text on the accent */
+
+  --background: var(--gl-bg);
+  --foreground: var(--gl-ink);
+
+  /* Surfaces */
+  --ink: #0b0a09; /* target block / deep panels */
+  --surface: #141311; /* raised cards on the obsidian ground */
+  --surface-raised: #1c1a17; /* card above a card (inputs, chips) */
+  --pf-card: #14110e; /* portfolio card surface */
+  --cc-search: #161310; /* carousel card search bar */
+  --paper: #f4f1ea; /* off-white card/UI text */
+  --paper-alt: #f3f1ec; /* portfolio section ink */
+  --nav-ink: #f4f1ea; /* nav links (on the dark glass bar) */
+  --cc-dark-ink: #f4f1ea;
+  --cc-light-ink: #f4f1ea;
+  --cc-light-muted: #a8a49b;
+  --line: rgba(244, 241, 234, 0.14); /* hairlines on the dark ground */
+  --line-strong: rgba(244, 241, 234, 0.28);
+  --scrim: rgba(10, 10, 12, 0.78); /* legibility scrim under copy on imagery */
+
+  /* Header — dark segmented glass bar with ONE gold CTA. */
+  --nav-surface: rgba(244, 241, 234, 0.12); /* base / 1px gap colour */
+  --nav-item: rgba(16, 15, 13, 0.82); /* link tiles */
+  --nav-logo: rgba(26, 24, 21, 0.9); /* logo tile */
+  --nav-cta: var(--gl-accent);
+  --nav-cta-ink: var(--gl-accent-ink);
+  --nav-border: rgba(244, 241, 234, 0.18);
+  --nav-shadow: rgba(0, 0, 0, 0.35);
+  --glass-dark: rgba(20, 18, 15, 0.55);
+  --glass-border: rgba(244, 241, 234, 0.16);
+  --glass-border-soft: rgba(244, 241, 234, 0.14);
+  --hairline: rgba(244, 241, 234, 0.28);
+  --watermark: rgba(244, 241, 234, 0.85);
+  --marquee-ink: rgba(244, 241, 234, 0.16); /* services strip behind the carousel */
+  --stage-backdrop: #0a0a0c; /* hero-frame backdrop (was white in the template) */
+
+  /* Sphere (slot-4) card face — warm brass mesh gradient */
+  --card-violet: radial-gradient(95% 80% at 50% 28%, #f6ebc8 0%, #d9b45a 34%, #8a6a1f 64%, #1d160a 100%);
+  /* Intro-loader chrome-star halo — the gold core of the card face. */
+  --loader-glow: rgba(201, 162, 39, 0.5);
+  /* Portfolio-card legibility gradient (bottom scrim under the title). */
+  --pf-scrim: linear-gradient(180deg, rgba(10, 10, 12, 0.55) 0%, rgba(10, 10, 12, 0) 22%, rgba(10, 10, 12, 0) 48%, rgba(10, 10, 12, 0.88) 100%);
+  /* Hero portrait grounding — a soft floor shadow + top vignette. */
+  --hero-vignette: radial-gradient(120% 90% at 50% 100%, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.55) 100%);
+  --hero-floor: linear-gradient(180deg, rgba(10, 10, 12, 0) 55%, rgba(10, 10, 12, 0.92) 100%);
+
+  /* Showreel responsive geometry — DESKTOP defaults (SSR / no-JS fallback).
+     `useShowreelLayout` overrides these on `document.documentElement` for
+     portrait phones/tablets. Single source of truth: `utils/showreel/geometry.ts`. */
+  /* Secondary-page horizontal gutter. */
+  --page-x: clamp(20px, 5vw, 88px);
+
+  --sr-card-w: 42vmin;
+  --sr-card-h: 62vmin;
+  --sr-carousel-r: 27vmin;
+  --sr-flyback: 40vmin;
+  --sr-hero-pad: 8vmin;
+  --sr-heading-1: 18vmin;
+  --sr-heading-2: 24vmin;
+  --sr-sphere-body-w: 52vmin;
+  --sr-sphere-body-text: 2.4vmin;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-accent: var(--gl-accent);
+  --color-accent-soft: var(--gl-accent-soft);
+  --color-accent-ink: var(--gl-accent-ink);
+  --color-muted: var(--gl-ink-muted);
+  --color-ink: var(--ink);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-scrim: var(--scrim);
+  --color-pf-card: var(--pf-card);
+  --color-cc-search: var(--cc-search);
+  --color-paper: var(--paper);
+  --color-paper-alt: var(--paper-alt);
+  --color-nav-ink: var(--nav-ink);
+  --color-cc-dark-ink: var(--cc-dark-ink);
+  --color-cc-light-ink: var(--cc-light-ink);
+  --color-cc-light-muted: var(--cc-light-muted);
+  --color-marquee-ink: var(--marquee-ink);
+  --color-stage-backdrop: var(--stage-backdrop);
+
+  --color-nav-surface: var(--nav-surface);
+  --color-nav-item: var(--nav-item);
+  --color-nav-logo: var(--nav-logo);
+  --color-nav-cta: var(--nav-cta);
+  --color-nav-cta-ink: var(--nav-cta-ink);
+  --color-nav-border: var(--nav-border);
+  --color-glass-dark: var(--glass-dark);
+  --color-glass-border: var(--glass-border);
+  --color-glass-border-soft: var(--glass-border-soft);
+  --color-hairline: var(--hairline);
+  --color-watermark: var(--watermark);
+
+  /* Manrope body + Playfair Display SC display (brand serif). */
+  --font-sans: var(--font-manrope);
+  --font-display: var(--font-playfair);
+
+  /* Radii */
+  --radius-btn: 999px; /* pill buttons + header tiles */
+  --radius-tile: 10px; /* header tiles */
+  --radius-card: 3vmin;
+  --radius-pf: 2.5vmin;
+  --radius-slider: 1.6vmin;
+  --radius-grid: 12px;
+  --radius-target: 30px;
+  --radius-panel: 1.25rem; /* cards on the secondary pages */
+
+  /* Backgrounds */
+  --background-image-card-violet: var(--card-violet);
+  --background-image-pf-scrim: var(--pf-scrim);
+  --background-image-hero-vignette: var(--hero-vignette);
+  --background-image-hero-floor: var(--hero-floor);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+  font-family: var(--font-sans);
+}
+
+@layer base {
+  /* Adaptive scaling grid — scales the root font-size with the viewport above
+     1920px (the AdaptiveGrid component takes over). The Showreel layout itself
+     is vmin/vw/vh based, so it stays proportional independently; this only
+     affects any rem-based UI. Keep in sync with grid.config.ts. */
+  html {
+    font-size: 16px;
+  }
+
+  @media (max-width: 1920px) {
+    html {
+      font-size: 0.833333vw; /* 16 * 100 / 1920 */
+    }
+  }
+
+  @media (max-width: 1440px) {
+    html {
+      font-size: 1.111111vw; /* 16 * 100 / 1440 */
+    }
+  }
+
+  @media (max-width: 1024px) {
+    html {
+      font-size: 1.5625vw; /* 16 * 100 / 1024 */
+    }
+  }
+
+  @media (max-width: 640px) {
+    html {
+      font-size: 4.444444vw; /* 16 * 100 / 360 */
+    }
+  }
+}
+
+@layer utilities {
+  /* The Showreel hides scrollbars globally (it is a scroll-driven canvas). */
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+html,
+body {
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
+/* Lenis smooth scrolling required styles */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}

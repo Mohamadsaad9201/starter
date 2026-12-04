@@ -1,0 +1,21 @@
+{
+  "template": "ai-studio",
+  "target": "next",
+  "style": {
+    "palette": "obsidian-luxe-palette",
+    "notes": "Obsidian ground, ivory ink, gold accent. Tokens in src/app/globals.css; scene tints in src/components/3d/*."
+  },
+  "fonts": {
+    "display": "Playfair Display SC (next/font/local, src/app/fonts)",
+    "body": "Manrope (next/font/google)"
+  },
+  "sections": {
+    "hero": "re-composed: magazine-cover portrait + wordmark",
+    "carousel": "template, re-tinted",
+    "sphere": "template, re-tinted",
+    "portfolio": "template, cards link to case studies",
+    "cta": "template, chrome star (Draco self-hosted)"
+  },
+  "pages": ["/", "/work", "/work/[slug]", "/about", "/contact", "/thanks"],
+  "updated": "2026-12-04"
+}
