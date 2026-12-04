@@ -1,0 +1,18 @@
+{
+  "project": "Royale Jewelers (West Covina, CA)",
+  "template": { "id": "lumi-re", "title": "Lumière", "preview": "https://www.getlayers.ai/?layer=lumi-re" },
+  "style": "lumi-re-style (template's own)",
+  "target": "next",
+  "reskin": {
+    "wordmark": "public/assets/block-1-hero/logo.png re-rendered as 'Royale / JEWELERS' in Instrument Serif italic + Manrope, same 1536x1024 canvas and crop",
+    "copy": ["src/data/mocks/*.ts", "src/lib/site.ts", "public/manifest.json"],
+    "anchors": ["#collections", "#featured", "#about", "#visit"]
+  },
+  "todo": [
+    "Replace template photography with Royale's own photos (public/assets/**) — same file names keep the layout",
+    "Confirm copy, services and 'since 2008' with the owner",
+    "Real piece names / prices in src/data/mocks/featured.ts",
+    "Instagram / TikTok URLs in src/data/mocks/footer.ts",
+    "Set NEXT_PUBLIC_SITE_URL on deploy"
+  ]
+}
