@@ -50,7 +50,7 @@ export const CaseStudyView = ({ project }: { project: Project }) => {
       <article>
         <Link
           href="/work"
-          className="inline-flex items-center gap-2 text-[14px] text-paper/70"
+          className="caps inline-flex items-center gap-2 text-[10px] text-paper/70"
         >
           <span aria-hidden="true">←</span> All work
         </Link>
@@ -60,7 +60,7 @@ export const CaseStudyView = ({ project }: { project: Project }) => {
             <Kicker>{projectMeta(project)}</Kicker>
             <TextReveal
               tag="h1"
-              className="mt-6 font-display text-[clamp(56px,9vw,152px)] font-normal leading-[0.88] tracking-[-0.04em]"
+              className="mt-6 font-display text-[clamp(56px,9vw,152px)] font-normal leading-[0.88] tracking-[-0.02em]"
             >
               {project.name}
             </TextReveal>
@@ -74,7 +74,7 @@ export const CaseStudyView = ({ project }: { project: Project }) => {
                 href={project.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex w-fit items-center gap-3 rounded-btn bg-accent px-6 py-3.5 text-[13px] font-semibold uppercase leading-none tracking-[0.16em] text-accent-ink"
+                className="inline-flex w-fit items-center gap-3 rounded-btn bg-accent px-6 py-3.5 caps text-[11px] leading-none text-accent-ink"
               >
                 Visit the live site <span aria-hidden="true">↗</span>
               </a>
@@ -91,7 +91,7 @@ export const CaseStudyView = ({ project }: { project: Project }) => {
                 key={f.label}
                 className="border-line py-6 pr-6 [&:not(:first-child)]:border-l [&:not(:first-child)]:pl-6 max-md:[&:nth-child(3)]:border-l-0 max-md:[&:nth-child(3)]:pl-0"
               >
-                <dt className="text-[12px] uppercase tracking-[0.2em] text-muted">
+                <dt className="caps text-[10px] text-muted">
                   {f.label}
                 </dt>
                 <dd className="mt-2 text-[16px] text-paper">{f.value}</dd>
@@ -144,10 +144,10 @@ export const CaseStudyView = ({ project }: { project: Project }) => {
           >
             {section.group && (
               <Reveal className="mb-10 flex items-end justify-between gap-6 border-b border-line pb-5">
-                <h2 className="font-display text-[clamp(32px,4vw,56px)] leading-none tracking-[-0.03em]">
+                <h2 className="font-display text-[clamp(32px,4vw,56px)] leading-none tracking-[-0.02em]">
                   {section.group}
                 </h2>
-                <span className="text-[12px] uppercase tracking-[0.2em] text-muted">
+                <span className="caps text-[10px] text-muted">
                   {String(section.items.length).padStart(2, "0")} pieces
                 </span>
               </Reveal>
@@ -206,16 +206,16 @@ export const CaseStudyView = ({ project }: { project: Project }) => {
               alt=""
               fill
               sizes="92vw"
-              className="object-cover opacity-60"
+              className="object-cover"
             />
-            <span aria-hidden="true" className="absolute inset-0 bg-pf-scrim" />
+            <span aria-hidden="true" className="absolute inset-0 bg-scrim" />
           </span>
-          <span className="absolute inset-0 flex flex-col justify-end p-[clamp(20px,4vw,56px)]">
-            <span className="text-[12px] uppercase tracking-[0.24em] text-paper/70">
+          <span className="absolute inset-0 flex flex-col justify-end p-[clamp(20px,4vw,56px)] text-accent-ink">
+            <span className="caps text-[10px] text-accent-ink/75">
               Next project
             </span>
             <span className="mt-3 flex items-end justify-between gap-6">
-              <span className="font-display text-[clamp(44px,7vw,120px)] leading-[0.9] tracking-[-0.03em]">
+              <span className="font-display text-[clamp(44px,7vw,120px)] leading-[0.9] tracking-[-0.02em]">
                 {next.name}
               </span>
               <span

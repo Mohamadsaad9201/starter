@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope } from "next/font/google";
-import localFont from "next/font/local";
+import { Instrument_Serif, Jost, Mrs_Saint_Delafield } from "next/font/google";
 
 import {
   generateMetadata,
@@ -14,23 +13,28 @@ import { ScrollLayout } from "@/layouts/scroll-layout";
 
 import "@/app/globals.css";
 
-// Display: the brand serif (Playfair Display SC), self-hosted Latin subset —
-// headline-only, single weight, hierarchy is built with size (GetLayers rule).
-const playfair = localFont({
-  variable: "--font-playfair",
-  display: "swap",
-  src: [
-    { path: "./fonts/playfair-display-sc-latin-400-normal.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/playfair-display-sc-latin-400-italic.woff2", weight: "400", style: "italic" },
-  ],
-});
-
-// Body: Manrope (GetLayers `manrope`, pairs with a serif display).
-const manrope = Manrope({
-  variable: "--font-manrope",
+// Herbier Blanc type: Instrument Serif for display and body, a handwritten
+// script for names only, and Jost for tracked small caps.
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument-serif",
+  weight: "400",
+  style: ["normal", "italic"],
   subsets: ["latin"],
   display: "swap",
-  weight: ["300", "400", "500", "600"],
+});
+
+const mrsSaintDelafield = Mrs_Saint_Delafield({
+  variable: "--font-mrs-saint-delafield",
+  weight: "400",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const jost = Jost({
+  variable: "--font-jost",
+  weight: ["400", "500"],
+  subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = generateMetadata();
@@ -43,7 +47,7 @@ export default function RootLayout({
 }>) {
   return (
     <html suppressHydrationWarning lang="en">
-      <body className={`${playfair.variable} ${manrope.variable}`}>
+      <body className={`${instrumentSerif.variable} ${mrsSaintDelafield.variable} ${jost.variable}`}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

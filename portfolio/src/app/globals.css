@@ -1,90 +1,63 @@
 @import "tailwindcss";
 
 /* ──────────────────────────────────────────────────────────────────────────
-   Design tokens — Moody Designs (re-skin of the GetLayers "AI Studio" showreel).
-   Committed palette: GetLayers `obsidian-luxe-palette` — obsidian ground,
-   ivory ink, warm stone secondary, ONE rationed gold accent. Display face is
-   the brand serif (Playfair Display SC), body is Manrope (GetLayers pairing).
+   Design tokens — Moody Designs, "Halcyon × Herbier Blanc".
+   The home page opens on the Halcyon sea (its own palette lives in
+   `config/journey.ts`); everything after it is Herbier Blanc: warm paper,
+   ink, ONE deep crimson and an amber glow. Type: Instrument Serif (display +
+   body), Mrs Saint Delafield (script — names only), Jost (tracked small caps).
    Raw values live under :root; @theme inline binds them to Tailwind utilities.
    Never hardcode a hex/rgba in className — add a token here first.
+   Token names predate the light theme: `paper` is the TEXT colour (it was
+   the cream ink on the dark site) — read it as "ink on the page".
    ────────────────────────────────────────────────────────────────────────── */
 :root {
-  /* Palette roles (obsidian-luxe) */
-  --gl-bg: #101111; /* charcoal black */ /* background */
-  --gl-ink: #e6e2da; /* soft cream */ /* primary */
-  --gl-ink-muted: #a39e93; /* secondary */
-  --gl-accent: #a6824a; /* antique gold */ /* accent — rationed: one gold touch per screen */
-  --gl-accent-soft: #c8a66e; /* lit antique gold */ /* lighter gold for gradients / hover */
-  --gl-accent-ink: #101111; /* text on the accent */
+  /* Palette roles (Herbier Blanc) */
+  --gl-bg: #f5f5f5; /* paper */
+  --gl-bg-alt: #9a2219; /* crimson sheet */
+  --gl-ink: #141414; /* ink */
+  --gl-ink-muted: #5e5a55; /* soft ink */
+  --gl-accent: #9a2219; /* crimson — the one accent */
+  --gl-accent-soft: #b5412f; /* lit crimson for emphasis on paper */
+  --gl-accent-ink: #f9f9f9; /* text on crimson */
+  --gl-glow: #d99e4d; /* amber light on paper */
+  --gl-bronze: #5c331f; /* cocoa rules */
 
-  /* Bronze — the shadow side of the antique gold, for deep panels. */
-  --gl-bronze: #3a2e1f;
+  /* Halcyon overlay copy (over the sea) — ink, foam, gold. */
+  --halcyon-ink: #141414;
+  --halcyon-gold: #f3d9a4;
+  --halcyon-foam: #f9f6ef;
+  --halcyon-word-blur: 12px;
 
-  /* Paper grain — a static SVG noise tile over everything (no motion). */
-  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.9  0 0 0 0 0.88  0 0 0 0 0.85  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-  /* Sign-off panel — a dim gallery wall lit from the top-right corner. */
-  --sign-off-panel: radial-gradient(110% 130% at 88% -10%, rgba(166, 130, 74, 0.38) 0%, rgba(58, 46, 31, 0.55) 34%, #141414 72%, #101111 100%);
+  /* Film grain — a static SVG noise tile over everything (no motion). */
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.08  0 0 0 0 0.07  0 0 0 0 0.06  0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  /* Crimson sheet — the sign-off, lit warm from one corner. */
+  --sign-off-panel: radial-gradient(120% 140% at 90% -20%, rgba(217, 158, 77, 0.32) 0%, rgba(154, 34, 25, 0) 46%), #9a2219;
 
   --background: var(--gl-bg);
   --foreground: var(--gl-ink);
 
   /* Surfaces */
-  --ink: #0c0d0d; /* target block / deep panels */
-  --surface: #161717; /* raised cards on the obsidian ground */
-  --surface-raised: #1e1f1e; /* card above a card (inputs, chips) */
-  --pf-card: #141515; /* portfolio card surface */
-  --cc-search: #161310; /* carousel card search bar */
-  --paper: #e6e2da; /* off-white card/UI text */
-  --paper-alt: #e6e2da; /* portfolio section ink */
-  --nav-ink: #e6e2da; /* nav links (on the dark glass bar) */
-  --cc-dark-ink: #e6e2da;
-  --cc-light-ink: #e6e2da;
-  --cc-light-muted: #a8a49b;
-  --line: rgba(230, 226, 218, 0.14); /* hairlines on the dark ground */
-  --line-strong: rgba(230, 226, 218, 0.28);
-  --scrim: rgba(16, 17, 17, 0.78); /* legibility scrim under copy on imagery */
+  --ink: #141414;
+  --surface: #ebe8e3; /* image wells on paper */
+  --surface-raised: #ffffff; /* inputs */
+  --paper: #141414; /* text on the page (see note above) */
+  --line: rgba(20, 20, 20, 0.12); /* hairlines on paper */
+  --line-strong: rgba(20, 20, 20, 0.28);
+  --line-on-accent: rgba(249, 249, 249, 0.22);
+  --scrim: rgba(20, 20, 20, 0.6);
 
-  /* Header — dark segmented glass bar with ONE gold CTA. */
-  --nav-surface: rgba(230, 226, 218, 0.12); /* base / 1px gap colour */
-  --nav-item: rgba(16, 15, 13, 0.82); /* link tiles */
-  --nav-logo: rgba(26, 24, 21, 0.9); /* logo tile */
-  --nav-cta: var(--gl-accent);
-  --nav-cta-ink: var(--gl-accent-ink);
-  --nav-border: rgba(230, 226, 218, 0.18);
-  --nav-shadow: rgba(0, 0, 0, 0.35);
-  --glass-dark: rgba(20, 18, 15, 0.55);
-  --glass-border: rgba(230, 226, 218, 0.16);
-  --glass-border-soft: rgba(230, 226, 218, 0.14);
-  --hairline: rgba(230, 226, 218, 0.28);
-  --watermark: rgba(230, 226, 218, 0.85);
-  --marquee-ink: rgba(230, 226, 218, 0.16); /* services strip behind the carousel */
-  --stage-backdrop: #101111; /* hero-frame backdrop (was white in the template) */
+  /* Header — a frosted paper strip, readable over the sea and the page. */
+  --header-sheet: rgba(245, 245, 245, 0.82);
+  --header-rule: rgba(20, 20, 20, 0.08);
+  --glass-dark: rgba(245, 245, 245, 0.86); /* chips laid on imagery */
+  --glass-border: rgba(20, 20, 20, 0.1);
 
-  /* Sphere (slot-4) card face — warm brass mesh gradient */
-  --card-violet: radial-gradient(95% 80% at 50% 28%, #e6e2da 0%, #a6824a 30%, #3a2e1f 62%, #121212 100%);
-  /* Intro-loader chrome-star halo — the gold core of the card face. */
-  --loader-glow: rgba(166, 130, 74, 0.5);
-  /* Portfolio-card legibility gradient (bottom scrim under the title). */
-  --pf-scrim: linear-gradient(180deg, rgba(16, 17, 17, 0.55) 0%, rgba(16, 17, 17, 0) 22%, rgba(16, 17, 17, 0) 48%, rgba(16, 17, 17, 0.88) 100%);
-  /* Hero portrait grounding — a soft floor shadow + top vignette. */
-  --hero-vignette: radial-gradient(120% 90% at 50% 100%, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.55) 100%);
-  --hero-floor: linear-gradient(180deg, rgba(16, 17, 17, 0) 55%, rgba(16, 17, 17, 0.92) 100%);
+  /* Project-card legibility gradient (kept subtle on paper). */
+  --pf-scrim: linear-gradient(180deg, rgba(20, 20, 20, 0) 60%, rgba(20, 20, 20, 0.18) 100%);
 
-  /* Showreel responsive geometry — DESKTOP defaults (SSR / no-JS fallback).
-     `useShowreelLayout` overrides these on `document.documentElement` for
-     portrait phones/tablets. Single source of truth: `utils/showreel/geometry.ts`. */
   /* Secondary-page horizontal gutter. */
   --page-x: clamp(20px, 5vw, 88px);
-
-  --sr-card-w: 42vmin;
-  --sr-card-h: 62vmin;
-  --sr-carousel-r: 27vmin;
-  --sr-flyback: 40vmin;
-  --sr-hero-pad: 8vmin;
-  --sr-heading-1: 18vmin;
-  --sr-heading-2: 24vmin;
-  --sr-sphere-body-w: 52vmin;
-  --sr-sphere-body-text: 2.4vmin;
 }
 
 @theme inline {
@@ -92,6 +65,8 @@
   --color-foreground: var(--foreground);
 
   --color-accent: var(--gl-accent);
+  --color-sheet: var(--gl-bg-alt);
+  --color-glow: var(--gl-glow);
   --color-bronze: var(--gl-bronze);
   --color-accent-soft: var(--gl-accent-soft);
   --color-accent-ink: var(--gl-accent-ink);
@@ -101,51 +76,50 @@
   --color-surface-raised: var(--surface-raised);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
+  --color-line-on-accent: var(--line-on-accent);
   --color-scrim: var(--scrim);
-  --color-pf-card: var(--pf-card);
-  --color-cc-search: var(--cc-search);
   --color-paper: var(--paper);
-  --color-paper-alt: var(--paper-alt);
-  --color-nav-ink: var(--nav-ink);
-  --color-cc-dark-ink: var(--cc-dark-ink);
-  --color-cc-light-ink: var(--cc-light-ink);
-  --color-cc-light-muted: var(--cc-light-muted);
-  --color-marquee-ink: var(--marquee-ink);
-  --color-stage-backdrop: var(--stage-backdrop);
-
-  --color-nav-surface: var(--nav-surface);
-  --color-nav-item: var(--nav-item);
-  --color-nav-logo: var(--nav-logo);
-  --color-nav-cta: var(--nav-cta);
-  --color-nav-cta-ink: var(--nav-cta-ink);
-  --color-nav-border: var(--nav-border);
+  --color-header-sheet: var(--header-sheet);
+  --color-header-rule: var(--header-rule);
   --color-glass-dark: var(--glass-dark);
   --color-glass-border: var(--glass-border);
-  --color-glass-border-soft: var(--glass-border-soft);
-  --color-hairline: var(--hairline);
-  --color-watermark: var(--watermark);
 
-  /* Manrope body + Playfair Display SC display (brand serif). */
-  --font-sans: var(--font-manrope);
-  --font-display: var(--font-playfair);
+  --color-halcyon-ink: var(--halcyon-ink);
+  --color-halcyon-gold: var(--halcyon-gold);
+  --color-halcyon-foam: var(--halcyon-foam);
 
-  /* Radii */
-  --radius-btn: 2px; /* tailored, square-cut buttons */
-  --radius-tile: 3px; /* header tiles */
-  --radius-card: 3vmin;
-  --radius-pf: 2.5vmin;
-  --radius-slider: 1.6vmin;
-  --radius-grid: 12px;
-  --radius-target: 30px;
-  --radius-panel: 4px; /* cards on the secondary pages — framed, not rounded */
+  /* Instrument Serif body + display, script for names, Jost for caps. */
+  --font-sans: var(--font-instrument-serif);
+  --font-display: var(--font-instrument-serif);
+  --font-gothic: var(--font-instrument-serif);
+  --font-script: var(--font-mrs-saint-delafield);
+  --font-caps: var(--font-jost);
+
+  /* Radii — square-cut, like a printed page. */
+  --radius-btn: 0px;
+  --radius-panel: 0px;
 
   /* Backgrounds */
-  --background-image-card-violet: var(--card-violet);
   --background-image-sign-off-panel: var(--sign-off-panel);
   --background-image-grain: var(--grain);
   --background-image-pf-scrim: var(--pf-scrim);
-  --background-image-hero-vignette: var(--hero-vignette);
-  --background-image-hero-floor: var(--hero-floor);
+
+  --ease-entrance: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* First-beat copy under the loader veil stays soft until the reveal. */
+@media (width >= 40rem) {
+  [data-at-rest] :is(p, span) {
+    filter: blur(var(--halcyon-word-blur));
+  }
+}
+
+/* Tracked small caps (Jost, 0.2em) — eyebrows, nav, buttons. */
+@utility caps {
+  font-family: var(--font-jost);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-weight: 400;
 }
 
 body::after {
@@ -156,8 +130,8 @@ body::after {
   z-index: 60;
   pointer-events: none;
   background-image: var(--grain);
-  opacity: 0.07;
-  mix-blend-mode: overlay;
+  opacity: 0.09;
+  mix-blend-mode: multiply;
 }
 
 body {

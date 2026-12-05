@@ -14,7 +14,7 @@ export const AboutView = () => {
     <PageShell>
       <section className="grid grid-cols-[1fr_1.1fr] items-end gap-[clamp(32px,5vw,96px)] max-md:grid-cols-1">
         <Reveal className="relative">
-          <figure className="relative aspect-[4/5] overflow-hidden rounded-panel bg-card-violet ring-1 ring-line">
+          <figure className="relative aspect-[4/5] overflow-hidden rounded-panel bg-surface ring-1 ring-line">
             <Image
               src="/assets/mohamad-portrait.webp"
               alt="Portrait of Mohamad “Moody” Saad"
@@ -23,8 +23,7 @@ export const AboutView = () => {
               sizes="(max-width: 768px) 92vw, 44vw"
               className="object-contain object-bottom"
             />
-            <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/3 bg-hero-floor" />
-            <figcaption className="absolute bottom-5 left-5 rounded-btn border border-glass-border bg-glass-dark px-4 py-2 text-[13px] text-paper backdrop-blur-md">
+            <figcaption className="absolute bottom-5 left-5 caps border border-glass-border bg-glass-dark px-4 py-2 text-[10px] text-paper backdrop-blur-md">
               {c.caption}
             </figcaption>
           </figure>
@@ -32,7 +31,7 @@ export const AboutView = () => {
 
         <div className="pb-4">
           <Kicker>{c.kicker}</Kicker>
-          <TextReveal tag="h1" className="mt-6 font-display text-[clamp(56px,8.4vw,140px)] font-normal leading-[0.88] tracking-[-0.04em]">
+          <TextReveal tag="h1" className="mt-6 font-display text-[clamp(56px,8.4vw,140px)] font-normal leading-[0.88] tracking-[-0.02em]">
             {c.title}
           </TextReveal>
           <Reveal delay={150} className="mt-10 flex max-w-[34rem] flex-col gap-5 text-[clamp(17px,1.35vw,20px)] leading-relaxed text-paper/85">
@@ -41,7 +40,7 @@ export const AboutView = () => {
             ))}
           </Reveal>
           <Reveal delay={250} className="mt-10 flex flex-wrap items-center gap-4">
-            <Link href="/contact" className="inline-flex items-center gap-3 rounded-btn bg-accent px-7 py-3.5 text-[13px] font-semibold uppercase leading-none tracking-[0.16em] text-accent-ink">
+            <Link href="/contact" className="inline-flex items-center gap-3 rounded-btn bg-accent px-7 py-3.5 caps text-[11px] leading-none text-accent-ink">
               Start a project <span aria-hidden="true">→</span>
             </Link>
             <Link href="/work" className="border-b border-line-strong pb-1 text-[15px] text-paper/80">

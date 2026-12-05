@@ -1,75 +1,10 @@
 /**
- * Copy for the Moody Designs showreel home page. Fed to the view via props so
+ * Copy for the Moody Designs home page (the paper page after the Halcyon flight; the flight's own copy lives in `config/journey.ts`). Fed to the view via props so
  * no string is hardcoded in a component. Project data lives in `data/projects`.
  */
-import { featuredProjects } from "@/data/projects";
-
 export interface NavLink {
   label: string;
   href: string;
-}
-
-export interface CatalistContent {
-  url: string;
-  /** Headline / subhead split into plain + emphasised runs. */
-  lead: string;
-  leadStrong: string;
-  /** Dark card: pill label + title. Light card: search text. */
-  pillLabel?: string;
-  pillTitle?: string;
-  searchText?: string;
-  href: string;
-}
-
-export interface PortfolioItem {
-  year?: string;
-  client: string;
-  title: string;
-  discipline: string;
-  /** Looping clip; when absent the card shows `image`. */
-  video?: string;
-  image: string;
-  href: string;
-  index: string;
-}
-
-export interface HeroContent {
-  eyebrow: string;
-  lines: [string, string];
-  templatesTitle: string;
-  tagline: [string, string];
-  actions: NavLink[];
-  bio: string;
-  aboutLink: NavLink;
-}
-
-export interface ShowreelContent {
-  brand: string;
-  logo: string;
-  nav: NavLink[];
-  headerCta: NavLink;
-  marquee: string[];
-  hero: HeroContent;
-  catalistDark: CatalistContent;
-  catalistLight: CatalistContent;
-  carouselCta: { button: string; href: string };
-  sphere: {
-    headingTop: string;
-    headingBottom: string[];
-    body: string[];
-    cardLabel: string;
-    cardUrl: string;
-    cardHeading: string;
-  };
-  portfolio: { eyebrow: string; items: PortfolioItem[] };
-  cta: {
-    heading: string;
-    headingFaded: string;
-    sub: string;
-    button: string;
-    href: string;
-    secondary: NavLink;
-  };
 }
 
 export const siteNav: NavLink[] = [
@@ -81,70 +16,41 @@ export const siteNav: NavLink[] = [
 
 export const headerCta: NavLink = { label: "Start a project", href: "/contact" };
 
-export const homeContent: ShowreelContent = {
-  brand: "Moody Designs",
-  logo: "/assets/showreel/star.svg",
-  nav: siteNav,
-  headerCta,
-  marquee: ["Campaigns", "Packaging", "Web experiences", "Art direction"],
-  hero: {
-    eyebrow: "The portfolio of Mohamad Saad",
-    lines: ["Moody", "Designs."],
-    templatesTitle: "Selected\nwork",
-    tagline: ["Considered campaigns.", "Timeless digital experiences."],
-    actions: [
+export interface HomeContent {
+  intro: { kicker: string; lead: string; leadEmphasis: string; body: string; links: NavLink[] };
+  work: { kicker: string; heading: string; all: NavLink };
+  note: { kicker: string; quote: string };
+  practice: { kicker: string; heading: string; items: { title: string; body: string; href: string }[] };
+}
+
+export const homeContent: HomeContent = {
+  intro: {
+    kicker: "The portfolio of Mohamad Saad",
+    lead: "Campaigns, packaging and websites —",
+    leadEmphasis: "made with care, built to last.",
+    body: "I’m Mohamad “Moody” Saad, an independent designer in Michigan and co-founder of Impackt Media. I work closely with a small number of clients at a time, from the first idea to the last placement.",
+    links: [
       { label: "View the work", href: "/work" },
-      { label: "Start a project", href: "/contact" },
+      { label: "About me", href: "/about" },
     ],
-    bio: "Independent designer in Michigan and co-founder of Impackt Media.",
-    aboutLink: { label: "About the designer", href: "/about" },
   },
-  catalistDark: {
-    url: "Campaigns",
-    pillLabel: "Art direction",
-    pillTitle: "Print · Screen · Social",
-    lead: "One idea, carried to ",
-    leadStrong: "every placement.",
-    href: "/work?discipline=Campaigns",
+  work: {
+    kicker: "Selected work",
+    heading: "A few recent projects.",
+    all: { label: "See every project", href: "/work" },
   },
-  catalistLight: {
-    url: "Web experiences",
-    searchText: "Explore websites and digital experiences",
-    lead: "Digital experiences, ",
-    leadStrong: "designed for people.",
-    href: "/work?discipline=Websites",
+  note: {
+    kicker: "How I work",
+    quote: "Every project gets the attention I’d want for my own brand: one idea, carried carefully to every placement.",
   },
-  carouselCta: { button: "Explore all projects", href: "/work" },
-  sphere: {
-    headingTop: "Design",
-    headingBottom: ["in", "motion."],
-    body: [
-      "I’m Mohamad “Moody” Saad, designer and co-founder of Impackt Media.",
-      "Explore the projects behind the brands, the screens and the stories.",
+  practice: {
+    kicker: "The practice",
+    heading: "What I make.",
+    items: [
+      { title: "Campaigns", body: "Retail, print, email and paid social — one idea, carried to every channel.", href: "/work?discipline=Campaigns" },
+      { title: "Websites", body: "Storefronts and sites designed for the people who use them.", href: "/work?discipline=Websites" },
+      { title: "Packaging", body: "Boxes, labels and wordmarks made to be picked up.", href: "/work?discipline=Packaging" },
+      { title: "Identity", body: "Names, marks and the systems that hold a brand together.", href: "/work?discipline=Identity" },
     ],
-    cardLabel: "Creative direction",
-    cardUrl: "moodydesigns",
-    cardHeading: "Design in motion",
-  },
-  portfolio: {
-    eyebrow: "Selected work",
-    items: featuredProjects.map((p, i) => ({
-      year: p.year,
-      client: p.client,
-      title: p.name,
-      discipline: p.discipline,
-      video: p.video,
-      image: p.images[0].src,
-      href: `/work/${p.slug}`,
-      index: String(i + 1).padStart(2, "0"),
-    })),
-  },
-  cta: {
-    heading: "Have a project",
-    headingFaded: "in mind?",
-    sub: "Campaigns, websites, packaging and identity — tell me what you’re building.",
-    button: "Start a project",
-    href: "/contact",
-    secondary: { label: "Browse all work", href: "/work" },
   },
 };

@@ -34,7 +34,7 @@ export const WorkIndexList = ({ active }: { active: Discipline | null }) => {
             href={c.href}
             scroll={false}
             aria-current={c.on ? "true" : undefined}
-            className={`inline-flex items-center gap-2 rounded-btn border px-5 py-2.5 text-[14px] ${c.on ? "border-accent bg-accent text-accent-ink" : "border-line-strong text-paper/80"}`}
+            className={`caps inline-flex items-center gap-2 border px-5 py-3 text-[10px] ${c.on ? "border-accent bg-accent text-accent-ink" : "border-line-strong text-paper/80"}`}
           >
             {c.label}
             <span className={c.on ? "text-accent-ink/60" : "text-muted"}>{c.count}</span>

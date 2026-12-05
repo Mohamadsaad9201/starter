@@ -16,5 +16,5 @@ export const siteConfig = {
   location: "Michigan, USA",
   /** Static share image (1200×630) in /public. */
   ogImage: "/og.png",
-  themeColor: "#101111",
+  themeColor: "#f5f5f5",
 } as const;

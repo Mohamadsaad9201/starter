@@ -41,10 +41,10 @@ export const ProjectCard = ({ project, index, feature = false }: ProjectCardProp
           />
         </Hover>
         <span aria-hidden="true" className="absolute inset-0 bg-pf-scrim" />
-        <span className="absolute left-5 top-5 rounded-btn border border-glass-border bg-glass-dark px-3.5 py-1.5 text-[12px] text-paper backdrop-blur-md">
+        <span className="absolute left-5 top-5 caps border border-glass-border bg-glass-dark px-3.5 py-2 text-[9px] text-paper backdrop-blur-md">
           {projectMeta(project)}
         </span>
-        <span className="absolute right-5 top-5 font-display text-[15px] text-paper/70">
+        <span className="absolute right-5 top-5 caps text-[10px] text-paper/70">
           {String(index + 1).padStart(2, "0")}
         </span>
       </span>

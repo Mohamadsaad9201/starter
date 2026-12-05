@@ -13,7 +13,7 @@ export const WorkView = () => (
     <header className="flex flex-wrap items-end justify-between gap-8">
       <div>
         <Kicker>Project index</Kicker>
-        <TextReveal tag="h1" className="mt-6 font-display text-[clamp(64px,11vw,184px)] font-normal leading-[0.86] tracking-[-0.04em]">
+        <TextReveal tag="h1" className="mt-6 font-display text-[clamp(64px,11vw,184px)] font-normal leading-[0.86] tracking-[-0.02em]">
           Selected work.
         </TextReveal>
       </div>

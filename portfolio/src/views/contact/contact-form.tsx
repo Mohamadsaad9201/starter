@@ -46,7 +46,7 @@ export const ContactForm = () => {
     );
   }
 
-  const field = "w-full rounded-[12px] border border-line-strong bg-surface-raised px-5 py-4 text-[16px] text-paper placeholder:text-muted/70 focus:border-accent focus:outline-none";
+  const field = "w-full rounded-none border border-line-strong bg-surface-raised px-5 py-4 text-[16px] text-paper placeholder:text-muted/70 font-display text-[19px] normal-case tracking-normal focus:border-accent focus:outline-none";
 
   return (
     <form
@@ -66,17 +66,17 @@ export const ContactForm = () => {
         </label>
       </p>
       <div className="grid grid-cols-2 gap-6 max-sm:grid-cols-1">
-        <label className="flex flex-col gap-2 text-[14px] text-paper/80">
+        <label className="caps flex flex-col gap-3 text-[10px] text-paper/75">
           Your name
           <input name="name" autoComplete="name" required className={field} placeholder="Jane Smith" />
         </label>
-        <label className="flex flex-col gap-2 text-[14px] text-paper/80">
+        <label className="caps flex flex-col gap-3 text-[10px] text-paper/75">
           Email address
           <input name="email" type="email" autoComplete="email" required className={field} placeholder="jane@company.com" />
         </label>
       </div>
       <fieldset className="flex flex-col gap-3">
-        <legend className="mb-2 text-[14px] text-paper/80">What do you need?</legend>
+        <legend className="caps mb-2 text-[10px] text-paper/75">What do you need?</legend>
         <div className="flex flex-wrap gap-2">
           {contactContent.services.map((s) => (
             <label key={s} className="cursor-pointer rounded-btn border border-line-strong px-4 py-2 text-[14px] text-paper/85 has-[:checked]:border-accent has-[:checked]:bg-accent has-[:checked]:text-accent-ink">
@@ -86,7 +86,7 @@ export const ContactForm = () => {
           ))}
         </div>
       </fieldset>
-      <label className="flex flex-col gap-2 text-[14px] text-paper/80">
+      <label className="caps flex flex-col gap-3 text-[10px] text-paper/75">
         Tell me about the project
         <textarea name="brief" rows={5} required className={field} placeholder="What are you building, and when do you need it?" />
       </label>
@@ -94,7 +94,7 @@ export const ContactForm = () => {
         <button
           type="submit"
           disabled={status === "sending"}
-          className="inline-flex items-center gap-3 rounded-btn bg-accent px-8 py-4 text-[14px] font-semibold uppercase leading-none tracking-[0.16em] text-accent-ink disabled:opacity-60"
+          className="inline-flex items-center gap-3 rounded-btn bg-accent px-8 py-4 caps text-[11px] leading-none text-accent-ink disabled:opacity-60"
         >
           {status === "sending" ? "Sending…" : "Send inquiry"} <span aria-hidden="true">↗</span>
         </button>
