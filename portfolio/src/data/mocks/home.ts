@@ -142,7 +142,7 @@ export const homeContent: ShowreelContent = {
   cta: {
     heading: "Have a project",
     headingFaded: "in mind?",
-    sub: "Campaigns, packaging and websites — tell me what you’re building.",
+    sub: "Campaigns, websites, packaging and identity — tell me what you’re building.",
     button: "Start a project",
     href: "/contact",
     secondary: { label: "Browse all work", href: "/work" },

@@ -17,8 +17,24 @@ export const CaseStudyView = ({ project }: { project: Project }) => {
   // A gallery of clips (paid-social films) needs no lead figure; otherwise the
   // lead is the header clip (cover as poster) or the cover itself.
   const hasClips = project.images.some((img) => img.video);
+  // A site recording's poster is its own first frame, so it isn't repeated
+  // below; any other cover leads the gallery when a header clip plays.
+  const coverIsPoster = cover.src.endsWith("/poster.webp");
   const gallery =
-    project.video || hasClips ? project.images : project.images.slice(1);
+    hasClips || (project.video && !coverIsPoster)
+      ? project.images
+      : project.images.slice(1);
+  // Consecutive images that share a `group` (a channel, a deliverable) form
+  // one titled section; ungrouped galleries render as a single section.
+  const sections = gallery.reduce<{ group?: string; items: typeof gallery }[]>(
+    (acc, img) => {
+      const last = acc.at(-1);
+      if (last && last.group === img.group) last.items.push(img);
+      else acc.push({ group: img.group, items: [img] });
+      return acc;
+    },
+    [],
+  );
   const facts = [
     { label: "Client", value: project.client },
     { label: "Role", value: project.role },
@@ -89,7 +105,8 @@ export const CaseStudyView = ({ project }: { project: Project }) => {
             <figure className="relative overflow-hidden rounded-panel bg-surface ring-1 ring-line">
               {project.video ? (
                 <video
-                  className="block aspect-video w-full object-cover"
+                  className="block w-full object-cover"
+                  style={{ aspectRatio: `${cover.width} / ${cover.height}` }}
                   src={project.video}
                   poster={cover.src}
                   autoPlay
@@ -118,48 +135,64 @@ export const CaseStudyView = ({ project }: { project: Project }) => {
           </Reveal>
         )}
 
-        {/* Gallery — a masonry of mixed formats (print, social, email, TV). */}
-        <ul
-          className={`columns-2 ${hasClips ? "mt-16" : "mt-8"} gap-8 max-sm:columns-1 [&>li]:mb-8 [&>li]:break-inside-avoid`}
-        >
-          {gallery.map((img, i) => (
-            <li key={img.src}>
-              <Reveal delay={i % 2 ? 120 : 0}>
-                <figure>
-                  <span
-                    className="relative block overflow-hidden rounded-panel bg-surface ring-1 ring-line"
-                    style={{ aspectRatio: `${img.width} / ${img.height}` }}
-                  >
-                    {img.video ? (
-                      <video
-                        className="absolute inset-0 size-full object-cover"
-                        src={img.video}
-                        poster={img.src}
-                        autoPlay
-                        loop
-                        muted
-                        playsInline
-                        preload="none"
-                        aria-label={img.alt}
-                      />
-                    ) : (
-                      <Image
-                        src={img.src}
-                        alt={img.alt}
-                        fill
-                        sizes="(max-width: 640px) 92vw, 46vw"
-                        className="object-cover"
-                      />
-                    )}
-                  </span>
-                  <figcaption className="mt-3 text-[13px] text-muted">
-                    {img.alt}
-                  </figcaption>
-                </figure>
+        {/* Gallery — masonry of mixed formats, titled by channel when grouped. */}
+        {sections.map((section, si) => (
+          <section
+            key={section.group ?? si}
+            aria-label={section.group}
+            className={section.group ? "mt-24" : hasClips ? "mt-16" : "mt-8"}
+          >
+            {section.group && (
+              <Reveal className="mb-10 flex items-end justify-between gap-6 border-b border-line pb-5">
+                <h2 className="font-display text-[clamp(32px,4vw,56px)] leading-none tracking-[-0.03em]">
+                  {section.group}
+                </h2>
+                <span className="text-[12px] uppercase tracking-[0.2em] text-muted">
+                  {String(section.items.length).padStart(2, "0")} pieces
+                </span>
               </Reveal>
-            </li>
-          ))}
-        </ul>
+            )}
+            <ul className="columns-2 gap-8 max-sm:columns-1 [&>li]:mb-8 [&>li]:break-inside-avoid">
+              {section.items.map((img, i) => (
+                <li key={img.src}>
+                  <Reveal delay={i % 2 ? 120 : 0}>
+                    <figure>
+                      <span
+                        className="relative block overflow-hidden rounded-panel bg-surface ring-1 ring-line"
+                        style={{ aspectRatio: `${img.width} / ${img.height}` }}
+                      >
+                        {img.video ? (
+                          <video
+                            className="absolute inset-0 size-full object-cover"
+                            src={img.video}
+                            poster={img.src}
+                            autoPlay
+                            loop
+                            muted
+                            playsInline
+                            preload="none"
+                            aria-label={img.alt}
+                          />
+                        ) : (
+                          <Image
+                            src={img.src}
+                            alt={img.alt}
+                            fill
+                            sizes="(max-width: 640px) 92vw, 46vw"
+                            className="object-cover"
+                          />
+                        )}
+                      </span>
+                      <figcaption className="mt-3 text-[13px] text-muted">
+                        {img.alt}
+                      </figcaption>
+                    </figure>
+                  </Reveal>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
       </article>
 
       <Reveal className="mt-28">

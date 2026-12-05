@@ -1,12 +1,28 @@
 ---
 tags: [meta, changelog]
-updated: 2026-10-05
+updated: 2026-12-05
 ---
 
 # Changelog
 
 Chronological log of notable changes to the project. Newest first.
 This is a human-curated log — not a mirror of `git log`.
+
+## 2026-12-05 (Project pull — websites in motion, channel galleries)
+
+- **Six new case studies**: Royale Jewelers, Chris Ayotte, Integrative
+  Psychological Care, The Ribeye Royale (HWD offer page), Sweat Tent (Figma
+  storefront design) and Medina Labs (identity). New `Identity` discipline.
+- **Websites play in motion** — each live site was recorded scrolling top to
+  bottom (Playwright wheel-scroll, trimmed between colour-flash markers) into
+  `public/assets/work/<slug>/scroll.mp4` with `poster.webp` and three
+  `section-*.webp` stills. Sweat Tent's preview pans its full-length Figma frame.
+- **Grouped galleries** — `ProjectImage.group`; consecutive images sharing a
+  group render as a titled section with a piece count. NAR now shows ten pieces
+  per channel (in-store TV, print, email, paid social, Dutchie, app banners,
+  website); TruSmoke adds the new wordmark (colourway sheet) and retail launch.
+- Case-study header video now takes the cover's aspect ratio; a site's
+  `poster.webp` isn't repeated in the gallery. Home rail features six projects.
 
 ## 2026-12-04 (Cinematic pass — no red/green)
 

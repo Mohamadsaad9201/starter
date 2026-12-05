@@ -99,7 +99,7 @@ flag-flips only) by `ShowreelStage`, so off-screen scenes stop rendering.
   cut-out portrait (pointer-parallax spring) → floor gradient → wordmark in front
   of the chest → tagline/CTAs (tagline hidden < sm) + bio. The template slider
   reveals `/assets/showreel/hero-face.webp` on scroll.
-- Copy lives in `data/mocks/home.ts`; projects in `data/projects.ts`.
+- Copy lives in `data/mocks/home.ts`; projects in `data/projects.ts` (the rail shows `featured` projects — keep it to ~6; a `video` plays on the card, else the cover still). Case-study galleries section by `ProjectImage.group`.
 - Portfolio cards link to `/work/[slug]`; catalist cards link to the discipline filters.
 - The page keeps a server-rendered `sr-only` h1 + summary for crawlers/AT.
 - Palette tokens and scene tints: see [[design-system]] and ADR-0025.

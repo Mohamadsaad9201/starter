@@ -74,7 +74,7 @@ const PfCard = ({ item, total }: { item: PortfolioItem; total: number }) => (
 );
 
 /**
- * Fixed portfolio section. Flies up from below, scrolls its three video cards
+ * Fixed portfolio section. Flies up from below, scrolls its featured project cards
  * horizontally, then exits left with a scale-down — all scrubbed by the global
  * scroll spring. The aurora background counter-translates so it stays put while
  * the cards slide over it. Max horizontal pan is measured from the track.

@@ -19,7 +19,7 @@ export const WorkView = () => (
       </div>
       <Reveal delay={200} className="max-w-[24rem] pb-3 text-[16px] leading-relaxed text-muted">
         <p>
-          {String(projects.length).padStart(2, "0")} projects across campaigns, packaging and websites —
+          {String(projects.length).padStart(2, "0")} projects across campaigns, websites, packaging and identity —
           each with the story behind the screens.
         </p>
       </Reveal>
